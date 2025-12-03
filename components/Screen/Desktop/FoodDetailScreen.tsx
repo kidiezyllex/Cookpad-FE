@@ -51,7 +51,7 @@ const FoodDetailScreen = () => {
         <div className="flex-1 min-h-dvh relative">
             <div className="overflow-y-auto">
                 <div className="relative w-full h-[375px]">
-                    <Image src={mockFoodDetail.image} alt={mockFoodDetail.title} fill className="object-cover" priority />
+                    <Image src={mockFoodDetail.image} alt={mockFoodDetail.title} fill className="object-cover" />
                     <div
                         className="absolute top-4 left-4 right-4 flex flex-row justify-between items-center text-white"
                     >

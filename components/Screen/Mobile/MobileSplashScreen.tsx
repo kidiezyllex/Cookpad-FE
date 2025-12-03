@@ -1,6 +1,6 @@
 import { images } from "@/constants";
 import Image from "next/image";
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 
 const splashImages = [images.splash1, images.splash2, images.splash3, images.splash4];
 const DURATION = 1100; // ms per splash (nhanh hơn)
@@ -17,7 +17,7 @@ const MobileSplashScreen: React.FC<SplashScreenProps> = ({ onFinish }) => {
   useEffect(() => {
     let timeout: NodeJS.Timeout;
     const resetFrame = requestAnimationFrame(() => setOpacity(0));
-    
+
     // Fade in animation
     const fadeInTimeout = setTimeout(() => {
       setOpacity(1);
@@ -30,7 +30,7 @@ const MobileSplashScreen: React.FC<SplashScreenProps> = ({ onFinish }) => {
     } else {
       timeout = setTimeout(() => onFinish && onFinish(), FINAL_HOLD);
     }
-    
+
     return () => {
       cancelAnimationFrame(resetFrame);
       clearTimeout(timeout);
