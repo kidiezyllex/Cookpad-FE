@@ -1,7 +1,7 @@
 'use client';
 
 import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
-import { useRouter, usePathname } from 'next/navigation';
+import { usePathname } from 'next/navigation';
 import Loading from './Loading';
 
 interface LoadingContextType {
@@ -27,9 +27,10 @@ export default function LoadingProvider({ children }: LoadingProviderProps) {
     const [isLoading, setIsLoading] = useState(false);
     const pathname = usePathname();
 
-    // Track route changes
+    // Track route changes and hide loader on the next frame
     useEffect(() => {
-        setIsLoading(false);
+        const frame = requestAnimationFrame(() => setIsLoading(false));
+        return () => cancelAnimationFrame(frame);
     }, [pathname]);
 
     // Custom loading function for manual control

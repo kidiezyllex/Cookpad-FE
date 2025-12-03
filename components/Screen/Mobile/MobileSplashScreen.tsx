@@ -16,7 +16,7 @@ const MobileSplashScreen: React.FC<SplashScreenProps> = ({ onFinish }) => {
 
   useEffect(() => {
     let timeout: NodeJS.Timeout;
-    setOpacity(0);
+    const resetFrame = requestAnimationFrame(() => setOpacity(0));
     
     // Fade in animation
     const fadeInTimeout = setTimeout(() => {
@@ -32,6 +32,7 @@ const MobileSplashScreen: React.FC<SplashScreenProps> = ({ onFinish }) => {
     }
     
     return () => {
+      cancelAnimationFrame(resetFrame);
       clearTimeout(timeout);
       clearTimeout(fadeInTimeout);
     };
